@@ -50,7 +50,7 @@ h1 span{position:relative;z-index:1}h1 span:last-child{align-self:flex-end;z-ind
 
 .world{background:linear-gradient(165deg,#0b3fd6,#35a7ff 60%,#8fe0ff);color:#fff;overflow:hidden}
 .world p{margin-top:18px}.world .chips [aria-pressed=true]{background:#fff;color:#0b3fd6;border-color:#fff}
-#where{margin-top:26px;font-size:20px;font-weight:600;min-height:220px}#where img{display:none;width:100%;max-width:330px;aspect-ratio:3/2;object-fit:cover;border-radius:16px;margin-bottom:12px}#where.pic img{display:block}
+#where{margin-top:26px;font-size:20px;font-weight:600;min-height:220px}#where img{display:none;width:100%;max-width:370px;height:auto;border-radius:16px;margin-bottom:12px}#where.pic img{display:block}
 #globe{width:100%;aspect-ratio:1;cursor:grab;touch-action:pan-y}
 
 .work{padding:clamp(64px,9vw,130px) max(5vw,18px)}
