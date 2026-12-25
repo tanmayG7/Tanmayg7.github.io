@@ -37,7 +37,7 @@ mesh($('#mesh2'),'#ffb52e',[['#fff0a8',.7,.3,.3,0],['#ff6a1f',.1,.9,.55,.5],['#f
  bt.forEach((b,i)=>b.onclick=()=>{hold=true;show(i)});show(0);seen($('.screen'),v=>on=v);if(!still)setInterval(()=>on&&!hold&&show((k+1)%4),3200)}
 
 // Photo wall
-{const W=[['singapore','First Fold Singapore, February 2024'],['istanbul','First Fold Istanbul, October 2023'],['booth','AiPply booth at BECon 2025, IIT Delhi'],['kl','First Fold Kuala Lumpur, March 2023'],['spain','First Fold Barcelona, February 2023'],['thailunch','Lunch at First Fold Thailand, December 2022'],['thaiteam','First Fold Thailand, December 2022'],['jakartateam','First Fold Jakarta, October 2023'],['tote','First Fold tote bag, Kuala Lumpur'],['barcelona','In session, First Fold Barcelona'],['bangalore','AdPushup Publisher Meet-up, Bangalore, August 2022'],['talk','Speaking, 2019'],['chicago','First Fold at Google, Chicago, 2022'],['mic','On stage, 2019'],['meetup','AdPushup Publisher Meetup, Delhi'],['measurecamp','MeasureCamp Delhi, 2026'],['allevents','At the AllEvents office'],['microsoft','GitTogether at Microsoft, Gurgaon'],['stage17','On stage, 2017'],['iilm','AiPply joins the IILM incubator']],w=$('#wall');
+{const W=[['singapore','First Fold Singapore, February 2024'],['istanbul','First Fold Istanbul, October 2023'],['booth','AiPply booth at BECon 2025, IIT Delhi'],['kl','First Fold Kuala Lumpur, March 2023'],['spain','First Fold Barcelona, February 2023'],['thailunch','Lunch at First Fold Thailand, December 2022'],['thaiteam','First Fold Thailand, December 2022'],['jakartateam','First Fold Jakarta, October 2023'],['tote','First Fold tote bag, Kuala Lumpur'],['barcelona','In session, First Fold Barcelona'],['bangalore','AdPushup Publisher Meet-up, Bangalore, August 2022'],['talk','Speaking, 2019'],['usgtm','My section of "What\'s up with your US GTM?"'],['chicago','First Fold at Google, Chicago, 2022'],['mic','On stage, 2019'],['meetup','AdPushup Publisher Meetup, Delhi'],['measurecamp','MeasureCamp Delhi, 2026'],['allevents','At the AllEvents office'],['microsoft','GitTogether at Microsoft, Gurgaon'],['stage17','On stage, 2017'],['iilm','AiPply joins the IILM incubator']],w=$('#wall');
  w.innerHTML=W.map(p=>`<figure><img src="img/${p[0]}.jpg" alt="${p[1]}"><figcaption>${p[1]}</figcaption></figure>`).join('');
  const go=d=>w.scrollBy({left:d*w.clientWidth*.7,behavior:still?'auto':'smooth'});$('#prev').onclick=()=>go(-1);$('#next').onclick=()=>go(1)}
 
@@ -65,6 +65,16 @@ mesh($('#mesh2'),'#ffb52e',[['#fff0a8',.7,.3,.3,0],['#ff6a1f',.1,.9,.55,.5],['#f
  for(const n of['pointerup','pointercancel'])cv.addEventListener(n,()=>drag=null);
  seen(cv,v=>on=v);const ro=new ResizeObserver(fit);ro.observe(cv);
  const loop=t=>{requestAnimationFrame(loop);if(!on)return;if(goal){const d=((goal[1]-lon+540)%360+360)%360-180;lon+=d*.07;lat+=(goal[0]-lat)*.07}else if(!drag&&pick<0)lon+=.12;draw(t)};if(!still)requestAnimationFrame(loop)}
+
+// Travel postcards: throw the top one and it goes to the back of the pile
+{const T=[['arctic','Arctic Ocean, Russia','Arms out, coat zipped.'],['aurora','Northern lights, Russia','Worth staying up for.'],['windfarm','Teriberka, Arctic tundra','The road closed for a snowstorm moments later.'],['dome','Igloo Aurora Village, Murmansk','A bedroom with the sky for a ceiling.'],['spiti','Gue Village, Spiti','Mountains, a river and not much else.'],['lotus','A lake full of lily pads','A good place to do nothing.'],['hawamahal','Hawa Mahal, Jaipur','A life less ordinary.']],pile=$('#pile');let q=[];
+ pile.innerHTML=T.map(t=>`<figure><img src="img/${t[0]}.jpg" alt="${t[1]}" draggable="false"><figcaption><b>${t[1]}</b>${t[2]}</figcaption></figure>`).join('');q=[...pile.children];
+ const lay=()=>q.forEach((f,i)=>{f.style.zIndex=q.length-i;f.setAttribute('aria-hidden',i>0);f.style.transform=i?`translate(${(i%2?1:-1)*(8+i*3)}px,${i*5}px) rotate(${(i%2?1:-1)*(2+i*1.6)}deg)`:'rotate(-1.5deg)'});lay();
+ const toss=(d=1,y=0)=>{const f=q[0];if(!f||q.length<2)return;f.classList.remove('held');f.style.transform=`translate(${d*115}%,${y}px) rotate(${d*18}deg)`;q.push(q.shift());setTimeout(lay,still?0:240)};
+ $('#nextcard').onclick=()=>toss(1);
+ let g=null;pile.addEventListener('pointerdown',e=>{const f=e.target.closest('figure');if(!f||f!==q[0])return;g={x:e.clientX,y:e.clientY,f};f.classList.add('held');f.setPointerCapture(e.pointerId)});
+ pile.addEventListener('pointermove',e=>{if(!g)return;const x=e.clientX-g.x,y=e.clientY-g.y;g.dx=x;g.dy=y;g.f.style.transform=`translate(${x}px,${y}px) rotate(${x*.05}deg)`});
+ const end=()=>{if(!g)return;const{f,dx=0,dy=0}=g;g=null;f.classList.remove('held');Math.abs(dx)>70?toss(Math.sign(dx),dy):lay()};pile.addEventListener('pointerup',end);pile.addEventListener('pointercancel',end)}
 
 // Beat maker, all sounds synthesised
 {const rows=['Kick','Snare','Hat','Bass'],on=['10010010','00100010','11111101','10010100'].map(r=>[...r].map(Number)),box=$('#pads'),btn=$('#play');let ac,timer,s=0,noise;
